@@ -51,7 +51,7 @@ function ProductDetails() {
   }
 
   const product = Array.isArray(products)
-    ? products.find((item) => (String(item._id) === String(id) || String(item.id) === String(id)))
+    ? products.find((item) => (String(item._id) === String(id) || String((item._id || item.id)) === String(id)))
     : null;
 
   if (!product) {
@@ -320,7 +320,7 @@ function ProductDetails() {
               <summary>Product Details</summary>
               <p>Product: {name}</p>
               <p>Category: {product.category || "General"}</p>
-              <p>Product ID: {product.id}</p>
+              <p>Product ID: {(product._id || product.id)}</p>
             </details>
 
             <details>

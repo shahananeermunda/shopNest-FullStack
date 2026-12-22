@@ -11,7 +11,7 @@ function CartItem({ item, onIncrease, onDecrease, onRemove, formatPrice }) {
   return (
     <article
       className="cart-item"
-      key={item.cartItemId || `${item.id}-${item.size || ""}`}
+      key={item.cartItemId || `${(item._id || item.id)}-${item.size || ""}`}
     >
       <div className="cart-item-image">
         <img src={image} alt={name} />
@@ -35,7 +35,7 @@ function CartItem({ item, onIncrease, onDecrease, onRemove, formatPrice }) {
           >
             <button
               type="button"
-              onClick={() => onDecrease(item.id)}
+              onClick={() => onDecrease((item._id || item.id))}
               aria-label="Decrease quantity"
             >
               −
@@ -45,7 +45,7 @@ function CartItem({ item, onIncrease, onDecrease, onRemove, formatPrice }) {
 
             <button
               type="button"
-              onClick={() => onIncrease(item.id)}
+              onClick={() => onIncrease((item._id || item.id))}
               aria-label="Increase quantity"
             >
               +
@@ -55,7 +55,7 @@ function CartItem({ item, onIncrease, onDecrease, onRemove, formatPrice }) {
           <button
             type="button"
             className="remove-item"
-            onClick={() => onRemove(item.id)}
+            onClick={() => onRemove((item._id || item.id), item.size)}
           >
             <Trash2 size={15} />
             Remove

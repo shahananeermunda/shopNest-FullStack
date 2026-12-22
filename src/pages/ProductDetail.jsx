@@ -50,7 +50,7 @@ function ProductDetail() {
   // Find the single product by URL id – no need to load all products
   // separately; cache already has them from the first page visit.
   const product = Array.isArray(products)
-    ? products.find((item) => String(item.id) === String(id))
+    ? products.find((item) => (String(item._id) === String(id) || String((item._id || item.id)) === String(id)))
     : null;
 
   if (!product) {
@@ -306,7 +306,7 @@ function ProductDetail() {
               <summary>Product Details</summary>
               <p>Product: {name}</p>
               <p>Category: {product.category || "General"}</p>
-              <p>Product ID: {product.id}</p>
+              <p>Product ID: {(product._id || product.id)}</p>
             </details>
 
             <details>

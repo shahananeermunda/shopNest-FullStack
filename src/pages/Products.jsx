@@ -58,7 +58,7 @@ function Products() {
       const key = normalize(product.category);
       if (!key) return;
 
-      const id = Number(product.id);
+      const id = Number((product._id || product.id));
       const order = Number.isFinite(id) ? id : 1e9 + index;
 
       if (!firstSeen.has(key) || order < firstSeen.get(key)) {
@@ -131,7 +131,7 @@ function Products() {
   const filteredProducts = useMemo(() => {
     let result = products.filter((product) => {
       if (selectedProductId !== null) {
-        return String(product.id) === selectedProductId;
+        return String((product._id || product.id)) === selectedProductId;
       }
 
       const productName = product.title || product.name || "";
@@ -447,7 +447,7 @@ function Products() {
             {currentProducts.length > 0 ? (
               <div className="product-grid">
                 {currentProducts.map((product) => (
-                  <ProductCard key={product.id} product={product} />
+                  <ProductCard key={(product._id || product.id)} product={product} />
                 ))}
               </div>
             ) : (

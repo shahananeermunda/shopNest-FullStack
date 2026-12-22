@@ -51,13 +51,13 @@ export function CartProvider({ children }) {
 
       const existingItem = prevItems.find(
         (item) =>
-          String(item.id) === String(product.id) &&
+          String(item._id || item.id) === String(product._id || product.id) &&
           (item.size || "") === (product.size || "")
       );
 
       if (existingItem) {
         return prevItems.map((item) =>
-          String(item.id) === String(product.id) &&
+          String(item._id || item.id) === String(product._id || product.id) &&
           (item.size || "") === (product.size || "")
             ? {
                 ...item,
@@ -83,7 +83,7 @@ export function CartProvider({ children }) {
   function increaseQuantity(productId) {
     setCartItems((items) =>
       items.map((item) =>
-        item.id === productId
+        (item._id || item.id) === productId
           ? { ...item, quantity: item.quantity + 1 }
           : item
       )
@@ -95,7 +95,7 @@ export function CartProvider({ children }) {
     setCartItems((items) =>
       items
         .map((item) =>
-          item.id === productId
+          (item._id || item.id) === productId
             ? { ...item, quantity: item.quantity - 1 }
             : item
         )
@@ -104,9 +104,12 @@ export function CartProvider({ children }) {
   }
 
   // Remove product
-  function removeFromCart(productId) {
+  function removeFromCart(productId, size) {
     setCartItems((items) =>
-      items.filter((item) => item.id !== productId)
+      items.filter(
+        (item) =>
+          !((item._id || item.id) === productId && (item.size || "") === (size || ""))
+      )
     );
   }
 

@@ -69,7 +69,7 @@ function Cart() {
         <section className="cart-items">
           {cartItems.map((item) => (
             <CartItem
-              key={item.cartItemId || `${item.id}-${item.size || ""}`}
+              key={item.cartItemId || `${item._id || item.id}-${item.size || ""}`}
               item={item}
               onIncrease={increaseQuantity}
               onDecrease={decreaseQuantity}

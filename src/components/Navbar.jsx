@@ -193,10 +193,10 @@ export default function Navbar() {
                     return (
                       <Link
                         to={`/products?productId=${encodeURIComponent(
-                          product.id
+                          (product._id || product.id)
                         )}`}
                         className="search-suggestion"
-                        key={product.id}
+                        key={(product._id || product.id)}
                         onClick={handleSuggestionClick}
                       >
                         <img src={productImage} alt={productName} />
