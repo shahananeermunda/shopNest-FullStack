@@ -12,7 +12,7 @@ import {
   Check,
 } from "lucide-react";
 
-import useFetch from "../Hooks/useFetch";
+import useProducts from "../Hooks/useProducts";
 import "./ProductDetails.css";
 
 function ProductDetails() {
@@ -24,7 +24,7 @@ function ProductDetails() {
     data: products = [],
     loading,
     error,
-  } = useFetch("/products.json");
+  } = useProducts();
 
   const [selectedSize, setSelectedSize] = useState("");
   const [quantity, setQuantity] = useState(1);
@@ -51,7 +51,7 @@ function ProductDetails() {
   }
 
   const product = Array.isArray(products)
-    ? products.find((item) => String(item.id) === String(id))
+    ? products.find((item) => (String(item._id) === String(id) || String(item.id) === String(id)))
     : null;
 
   if (!product) {

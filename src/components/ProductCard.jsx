@@ -11,7 +11,7 @@ function ProductCard({ product }) {
   return (
     <article className="product-card">
       <Link
-        to={`/products/${product.id}`}
+        to={`/products/${product._id || product.id}`}
         className="product-details-link"
       >
         <div className="product-image">
