@@ -74,16 +74,12 @@ Install dependencies separately for the frontend and backend.
 **Frontend:**
 
 ```bash
-cd frontend
 npm install
 ```
 
 **Backend:**
 
-```bash
-cd backend
-npm install
-```
+repo :https://github.com/shahananeermunda/ShopNest-Backend.git
 
 ## Run the Project
 
