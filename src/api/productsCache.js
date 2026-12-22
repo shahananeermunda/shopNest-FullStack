@@ -6,7 +6,7 @@ export function fetchProducts() {
   if (!cachedPromise) {
     cachedPromise = axiosInstance
       .get("/api/products")
-      .then((res) => res.data);
+      .then((res) => res.data?.data ?? res.data);
   }
   return cachedPromise;
 }
