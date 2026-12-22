@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "./ProductCard.css";
 import { useCart } from "../context/cartContextValue";
 
@@ -7,6 +7,7 @@ function ProductCard({ product }) {
   const currentPrice = Number(product.currentPrice);
 
   const { addToCart } = useCart();
+  const navigate = useNavigate();
 
   return (
     <article className="product-card">
@@ -83,7 +84,7 @@ function ProductCard({ product }) {
       <button
         type="button"
         className="add-cart"
-        onClick={() => addToCart(product)}
+        onClick={() => { if ((Array.isArray(product.sizes) && product.sizes.length > 0) || ["clothing", "footwear"].includes(product.category?.toLowerCase())) { navigate(`/products/${product._id || product.id}`, { state: { selectSizeMessage: "Please select a size" } }); } else { addToCart(product); } }}
       >
         Add to Cart
       </button>

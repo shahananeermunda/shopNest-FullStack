@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { useCart } from "../context/cartContextValue";
 import {
   ArrowLeft,
@@ -17,6 +17,7 @@ import "../components/ProductDetails.css";
 function ProductDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
   const { addToCart } = useCart();
 
   // Uses shared cache – no fresh network request if already loaded
@@ -24,7 +25,7 @@ function ProductDetail() {
 
   const [selectedSize, setSelectedSize] = useState("");
   const [quantity, setQuantity] = useState(1);
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState(location.state?.selectSizeMessage || "");
 
   // ── Loading state: spinner ────────────────────────────────────────
   if (loading) {
@@ -292,11 +293,11 @@ function ProductDetail() {
           {message && (
             <p
               className={`product-cart-message ${
-                message.startsWith("Unable") ? "product-cart-error" : ""
+                message.startsWith("Unable") ? "product-cart-error" : message === "Please select a size" ? "product-cart-warning" : ""
               }`}
               role="status"
             >
-              {!message.startsWith("Unable") && <Check size={17} />}
+              {!message.startsWith("Unable") && message !== "Please select a size" && <Check size={17} />}
               {message}
             </p>
           )}

@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Trash2 } from "lucide-react";
 
 function CartItem({ item, onIncrease, onDecrease, onRemove, formatPrice }) {
@@ -13,12 +14,10 @@ function CartItem({ item, onIncrease, onDecrease, onRemove, formatPrice }) {
       className="cart-item"
       key={item.cartItemId || `${(item._id || item.id)}-${item.size || ""}`}
     >
-      <div className="cart-item-image">
-        <img src={image} alt={name} />
-      </div>
+      <Link to={`/products/${item._id || item.id}`} className="cart-item-image"><img src={image} alt={name} /></Link>
 
       <div className="cart-item-details">
-        <h2>{name}</h2>
+        <Link to={`/products/${item._id || item.id}`} style={{ textDecoration: "none", color: "inherit" }}><h2>{name}</h2></Link>
 
         {item.size && (
           <p className="cart-item-size">Size: {item.size}</p>
