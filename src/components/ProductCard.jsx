@@ -84,7 +84,7 @@ function ProductCard({ product }) {
       <button
         type="button"
         className="add-cart"
-        onClick={() => { if ((Array.isArray(product.sizes) && product.sizes.length > 0) || ["clothing", "footwear"].includes(product.category?.toLowerCase())) { navigate(`/products/${product._id || product.id}`, { state: { selectSizeMessage: "Please select a size" } }); } else { addToCart(product); } }}
+        onClick={(e) => { e.preventDefault(); e.stopPropagation(); if ((Array.isArray(product.sizes) && product.sizes.length > 0) || ["clothing", "footwear"].includes(product.category?.toLowerCase())) { navigate(`/products/${product._id || product.id}`, { state: { selectSizeMessage: "Please select a size" } }); } else { addToCart(product); } }}
       >
         Add to Cart
       </button>

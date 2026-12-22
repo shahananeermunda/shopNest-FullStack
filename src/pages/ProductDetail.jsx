@@ -217,9 +217,15 @@ function ProductDetail() {
             </p>
           </div>
 
+          {message === "Please select a size" && (
+            <p className="product-cart-message product-cart-warning" role="status">
+              {message}
+            </p>
+          )}
+
           {hasSizes && (
             <div className="product-size-section">
-              <div className="product-option-heading">
+          <div className="product-option-heading">
                 <h3>Select Size</h3>
                 <span>{activeSize}</span>
               </div>
@@ -290,7 +296,7 @@ function ProductDetail() {
             ADD TO CART
           </button>
 
-          {message && (
+          {message && message !== "Please select a size" && (
             <p
               className={`product-cart-message ${
                 message.startsWith("Unable") ? "product-cart-error" : message === "Please select a size" ? "product-cart-warning" : ""
